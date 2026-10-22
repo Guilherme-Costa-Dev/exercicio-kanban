@@ -11,7 +11,7 @@
     <string name="email_empty">Preencha seu email</string>
     <string name="email_empty_register_fragment">Preencha um email válido</string>
     <string name="password_empty_register_fragment">Preencha uma senha</string>
-    <string name="description_empty_form_task_fragment" />
+    <string name="description_empty_form_task_fragment">Preencha uma descrição!</string>
     <string name="mensagem">Mensagem</string>
     <string name="entendi">Entendi</string>
     <string name="atencao">Atenção</string>
@@ -35,4 +35,35 @@
     <string name="add_task">Add task</string>
     <string name="anterior">Anterior</string>
     <string name="proximo">Próximo</string>
+
+    <!-- Erros Firebase Authentication -->
+    <string name="account_not_registered_register_fragment">Nenhuma conta encontrada com este e-mail</string>
+    <string name="invalid_email_register_fragment">Insira um e-mail válido.</string>
+    <string name="invalid_password_register_fragment">Senha inválida, tente novamente.</string>
+    <string name="email_in_user_register_fragment">Este e-mail já está em uso.</string>
+    <string name="strong_password_register_fragment">Insira uma senha mais forte.</string>
+    <string name="error_generic">Ocorreu um erro! Por favor tente novamente mais tarde.</string>
+
+    <!-- Lista de tarefas -->
+    <string name="text_list_task_empty">Nenhuma tarefa cadastrada</string>
+    <string name="text_list_task_load">Aguarde, estamos carregando as informações!</string>
+
+    <!-- Logout -->
+    <string name="text_title_dialog_confirm_logout">Deseja sair da sua conta?</string>
+    <string name="text_button_dialog_confirm_logout">Confirmar</string>
+    <string name="text_message_dialog_confirm_logout">Aperte em confirmar para sair da sua conta</string>
+
+    <!-- Formulário de tarefa -->
+    <string name="text_save_sucess_form_task_fragment">Tarefa salva com sucesso</string>
+    <string name="text_update_sucess_form_task_fragment">Tarefa atualizada com sucesso</string>
+    <string name="text_toolbar_update_form_task_fragment">Editando tarefas...</string>
+
+    <!-- Exclusão de tarefa -->
+    <string name="text_title_dialog_delete">Excluir tarefa</string>
+    <string name="text_message_dialog_delete">Deseja realmente excluir esta tarefa?</string>
+    <string name="text_button_dialog_confirm">Confirmar</string>
+    <string name="text_delete_sucess_task">Tarefa removida com sucesso.</string>
+
+    <!-- Recuperação de senha -->
+    <string name="text_message_recover_account_fragment">Um e-mail foi enviado para sua caixa de entrada com o link de recuperação de senha.</string>
 </resources>

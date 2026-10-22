@@ -1,37 +1,42 @@
 package com.guilherme.task.ui.auth
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 import com.guilherme.task.R
 import com.guilherme.task.databinding.FragmentLoginBinding
+import com.guilherme.task.ui.BaseFragment
+import com.guilherme.task.util.FirebaseHelper
 import com.guilherme.task.util.showBottomSheet
 
-class LoginFragment : Fragment() {
+class LoginFragment : BaseFragment() {
 
-    private var _binding: FragmentLoginBinding?=null
+    private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding= FragmentLoginBinding.inflate(inflater,container,false)
+        _binding = FragmentLoginBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?){
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initListener()
     }
-    private fun initListener(){
+
+    private fun initListener() {
         binding.buttonLogin.setOnClickListener {
             validateData()
         }
-        binding.btnRegistrar.setOnClickListener{
+        binding.btnRegistrar.setOnClickListener {
             findNavController().navigate(R.id.action_loginFragment_to_registerFragment)
         }
         binding.btnRecover.setOnClickListener {
@@ -39,23 +44,48 @@ class LoginFragment : Fragment() {
         }
     }
 
-    private fun validateData(){
+    private fun validateData() {
         val email = binding.digiteEmail.text.toString().trim()
         val senha = binding.digiteSenha.text.toString().trim()
-        if(email.isNotBlank()){
-            if(senha.isNotBlank()){
-                findNavController().navigate(R.id.action_global_homeFragment)
-            }else{
+        if (email.isNotBlank()) {
+            if (senha.isNotBlank()) {
+                hideKeyboard()
+                binding.progressBar.isVisible = true
+                loginUser(email, senha)
+            } else {
                 showBottomSheet(message = getString(R.string.password_empty))
             }
-        }else{
+        } else {
             showBottomSheet(message = getString(R.string.email_empty))
+        }
+    }
+
+    private fun loginUser(email: String, password: String) {
+        try {
+            FirebaseHelper.getAuth()
+                .signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        // Conseguiu autenticar com sucesso
+                        findNavController().navigate(R.id.action_global_homeFragment)
+                    } else {
+                        // Ocorreu falha na autenticação
+                        binding.progressBar.isVisible = false
+                        showBottomSheet(
+                            message = getString(
+                                FirebaseHelper.validError(task.exception?.message.toString())
+                            )
+                        )
+                    }
+                }
+        } catch (e: Exception) {
+            binding.progressBar.isVisible = false
+            Toast.makeText(requireContext(), e.message.toString(), Toast.LENGTH_SHORT).show()
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding =null
+        _binding = null
     }
-
 }

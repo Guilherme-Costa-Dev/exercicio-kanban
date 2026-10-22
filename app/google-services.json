@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "286835523448",
+    "firebase_url": "https://taskapp-71f85-default-rtdb.firebaseio.com",
+    "project_id": "taskapp-71f85",
+    "storage_bucket": "taskapp-71f85.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:286835523448:android:af7c146b426dfcfcdcd28d",
+        "android_client_info": {
+          "package_name": "com.guilherme.task"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiyoYNxboEeIbXKG6_o5zBc17cxR3qF24"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
