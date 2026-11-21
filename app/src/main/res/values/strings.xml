@@ -63,6 +63,7 @@
     <string name="text_message_dialog_delete">Deseja realmente excluir esta tarefa?</string>
     <string name="text_button_dialog_confirm">Confirmar</string>
     <string name="text_delete_sucess_task">Tarefa removida com sucesso.</string>
+    <string name="text_update_status_task">Status atualizado com sucesso</string>
 
     <!-- Recuperação de senha -->
     <string name="text_message_recover_account_fragment">Um e-mail foi enviado para sua caixa de entrada com o link de recuperação de senha.</string>

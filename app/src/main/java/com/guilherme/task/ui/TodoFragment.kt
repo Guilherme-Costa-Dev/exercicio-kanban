@@ -85,7 +85,7 @@ class TodoFragment : Fragment() {
                 Toast.makeText(requireContext(), "Detalhes ${task.description}", Toast.LENGTH_SHORT).show()
             }
             TaskAdapter.SELECT_NEXT -> {
-                Toast.makeText(requireContext(), "Próximo", Toast.LENGTH_SHORT).show()
+                updateTaskStatus(task, Status.DOING)
             }
         }
     }
@@ -141,6 +141,23 @@ class TodoFragment : Fragment() {
             }
     }
 
+    private fun updateTaskStatus(task: Task, status: Status) {
+        task.status = status
+
+        FirebaseHelper.getDatabase()
+            .child("task")
+            .child(FirebaseHelper.getIdUSer())
+            .child(task.id)
+            .setValue(task)
+            .addOnCompleteListener { result ->
+                if (result.isSuccessful) {
+                    Toast.makeText(requireContext(), R.string.text_update_status_task, Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(requireContext(), R.string.error_generic, Toast.LENGTH_SHORT).show()
+                }
+            }
+    }
+
     private fun observeViewModel() {
         viewModel.taskUpdate.observe(viewLifecycleOwner) { updateTask ->
             if (updateTask.status == Status.TODO) {
@@ -159,7 +176,9 @@ class TodoFragment : Fragment() {
                 taskAdapter.submitList(newList)
 
                 // Atualiza a tarefa pela posição do adapter
-                taskAdapter.notifyItemChanged(position)
+                if (position >= 0) {
+                    taskAdapter.notifyItemChanged(position)
+                }
             }
         }
     }
